@@ -1,0 +1,992 @@
+/* =====================================
+   1. COLOURS AND BASIC SETTINGS
+===================================== */
+
+:root {
+    --deep-teal: #164E50;
+    --teal: #287C78;
+    --warm-white: #FAF9F5;
+    --soft-green: #E5EFEC;
+    --muted-beige: #B9A78A;
+
+    --dark-text: #243536;
+    --light-text: #657575;
+    --white: #FFFFFF;
+
+    --heading-font: "Playfair Display", Georgia, serif;
+    --body-font: "DM Sans", Arial, sans-serif;
+}
+
+/* Remove default browser spacing */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: var(--body-font);
+    color: var(--dark-text);
+    background: var(--warm-white);
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+/* Common container */
+
+.container {
+    width: 90%;
+    max-width: 1120px;
+    margin: auto;
+}
+
+/* Common section spacing */
+
+.section {
+    padding: 100px 0;
+}
+
+.section-light {
+    background: #F1F5F1;
+}
+
+
+/* =====================================
+   2. HEADER AND NAVIGATION
+===================================== */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(250, 249, 245, 0.96);
+    border-bottom: 1px solid #DCE6E1;
+}
+
+.navbar {
+    min-height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+
+.logo {
+    color: var(--deep-teal);
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -2px;
+}
+
+.logo span {
+    color: var(--muted-beige);
+}
+
+/* Navigation links */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--light-text);
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--teal);
+}
+
+/* Mobile menu button */
+
+.menu-toggle {
+    display: none;
+
+    background: none;
+    border: none;
+
+    color: var(--deep-teal);
+    font-size: 26px;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   3. HERO SECTION
+===================================== */
+
+.hero {
+    padding-top: 85px;
+    padding-bottom: 100px;
+    overflow: hidden;
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 70px;
+}
+
+/* Small section label */
+
+.eyebrow {
+    color: var(--teal);
+
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+
+    margin-bottom: 16px;
+}
+
+.greeting {
+    color: var(--light-text);
+    margin-bottom: 5px;
+}
+
+/* Main heading */
+
+.hero h1 {
+    font-family: var(--heading-font);
+    color: var(--deep-teal);
+
+    font-size: clamp(45px, 5vw, 76px);
+    line-height: 1.12;
+    font-weight: 600;
+}
+
+.hero h1 span {
+    color: var(--teal);
+}
+
+/* Designation */
+
+.hero h2 {
+    margin-top: 14px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.department {
+    margin-top: 8px;
+    color: var(--light-text);
+    font-size: 15px;
+}
+
+/* Introduction */
+
+.description {
+    max-width: 540px;
+    margin-top: 22px;
+
+    color: var(--light-text);
+}
+
+/* Hero buttons */
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    padding: 12px 21px;
+
+    border: 1px solid transparent;
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+}
+
+/* Primary button */
+
+.btn-primary {
+    color: var(--white);
+    background: var(--deep-teal);
+}
+
+.btn-primary:hover {
+    background: var(--teal);
+}
+
+/* Secondary button */
+
+.btn-outline {
+    color: var(--deep-teal);
+    border-color: var(--deep-teal);
+    background: transparent;
+}
+
+.btn-outline:hover {
+    background: var(--soft-green);
+}
+
+/* Small text below buttons */
+
+.hero-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 38px;
+
+    color: var(--light-text);
+    font-size: 13px;
+}
+
+.hero-note span {
+    width: 35px;
+    height: 1px;
+    background: var(--muted-beige);
+}
+
+
+/* Hero image placeholder */
+
+.hero-image {
+    position: relative;
+
+    min-height: 450px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.photo-placeholder {
+    width: 85%;
+    height: 420px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    color: var(--deep-teal);
+
+    background: linear-gradient(
+        145deg,
+        #D9E8E1,
+        #F2EEE4
+    );
+
+    border: 14px solid var(--white);
+
+    box-shadow: 22px 22px 0 var(--soft-green);
+}
+
+.photo-placeholder span {
+    font-family: var(--heading-font);
+    font-size: 90px;
+}
+
+.photo-placeholder p {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.photo-caption {
+    position: absolute;
+    right: 0;
+    bottom: 5px;
+
+    padding: 12px 16px;
+
+    background: var(--white);
+    color: var(--light-text);
+
+    font-size: 12px;
+
+    box-shadow: 0 8px 25px rgba(22, 78, 80, 0.08);
+}
+
+
+/* =====================================
+   4. SECTION HEADINGS
+===================================== */
+
+.section-heading {
+    max-width: 680px;
+    margin-bottom: 48px;
+}
+
+.section-heading h2 {
+    color: var(--deep-teal);
+
+    font-family: var(--heading-font);
+    font-size: clamp(32px, 4vw, 50px);
+
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.section-heading h2 span {
+    color: var(--teal);
+}
+
+.section-heading > p:last-child {
+    margin-top: 14px;
+    color: var(--light-text);
+}
+
+
+/* =====================================
+   5. ABOUT SECTION
+===================================== */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+
+    align-items: start;
+}
+
+.about-text h3,
+.qualification-card h3,
+.contact-details h3,
+.contact-form h3 {
+    color: var(--deep-teal);
+
+    font-family: var(--heading-font);
+    font-size: 25px;
+
+    margin-bottom: 18px;
+}
+
+.about-text p {
+    color: var(--light-text);
+    margin-bottom: 16px;
+}
+
+/* Qualification card */
+
+.qualification-card {
+    padding: 30px;
+
+    background: var(--white);
+    border: 1px solid #DCE6E1;
+}
+
+.qualification {
+    display: grid;
+    grid-template-columns: 65px 1fr;
+    gap: 15px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid #DCE6E1;
+}
+
+.qualification > span {
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.qualification strong {
+    color: var(--dark-text);
+}
+
+.qualification p {
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   6. RESEARCH SECTION
+===================================== */
+
+/* Research interest tags */
+
+.research-topics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 35px;
+}
+
+.research-topics span {
+    padding: 9px 15px;
+
+    color: var(--deep-teal);
+    background: var(--soft-green);
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Publication layout */
+
+.publication {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 20px;
+
+    padding: 28px 0;
+
+    border-top: 1px solid #DCE6E1;
+}
+
+.publication:last-of-type {
+    border-bottom: 1px solid #DCE6E1;
+}
+
+.publication-number {
+    color: var(--muted-beige);
+
+    font-family: var(--heading-font);
+    font-size: 32px;
+}
+
+.publication-type {
+    color: var(--teal);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.publication h3 {
+    margin: 5px 0 8px;
+
+    color: var(--deep-teal);
+
+    font-family: var(--heading-font);
+    font-size: 21px;
+}
+
+.publication p:not(.publication-type) {
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+.publication a {
+    display: inline-block;
+
+    margin-top: 10px;
+
+    color: var(--teal);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sample-note {
+    margin-top: 16px;
+    color: var(--light-text);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   7. TEACHING SECTION
+===================================== */
+
+.teaching-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.teaching-card {
+    padding: 28px;
+
+    background: var(--white);
+    border: 1px solid #DCE6E1;
+}
+
+.card-number {
+    color: var(--muted-beige);
+
+    font-family: var(--heading-font);
+    font-size: 32px;
+}
+
+.teaching-card h3 {
+    margin: 15px 0 10px;
+
+    color: var(--deep-teal);
+
+    font-family: var(--heading-font);
+    font-size: 21px;
+}
+
+.teaching-card p,
+.teaching-card li {
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+.teaching-card ul {
+    padding-left: 18px;
+}
+
+
+/* =====================================
+   8. ACHIEVEMENTS SECTION
+===================================== */
+
+.achievement-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 45px;
+}
+
+.achievement {
+    display: flex;
+    gap: 20px;
+
+    padding: 23px 0;
+
+    border-top: 1px solid #DCE6E1;
+}
+
+.achievement > span {
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.achievement h3 {
+    color: var(--deep-teal);
+    font-size: 16px;
+}
+
+.achievement p {
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+
+/* =====================================
+   9. ACADEMIC PROFILES SECTION
+===================================== */
+
+.profile-section {
+    background: var(--deep-teal);
+}
+
+.light-heading h2,
+.light-heading > p:last-child {
+    color: var(--white);
+}
+
+.light-heading .eyebrow {
+    color: #C8D9CE;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+/* Individual profile link */
+
+.profile-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+
+    padding: 20px 22px;
+
+    color: var(--white);
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    transition: 0.3s;
+}
+
+.profile-card:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-3px);
+}
+
+.profile-card h3 {
+    font-size: 16px;
+}
+
+.profile-card p {
+    color: #C8D9CE;
+    font-size: 13px;
+}
+
+.profile-card > span {
+    color: #D9C7A5;
+    font-size: 20px;
+}
+
+.profile-note {
+    margin-top: 20px;
+    color: #C8D9CE;
+    font-size: 12px;
+}
+
+
+/* =====================================
+   10. CONTACT SECTION
+===================================== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 65px;
+
+    align-items: start;
+}
+
+.contact-details > p {
+    max-width: 400px;
+    margin-bottom: 30px;
+
+    color: var(--light-text);
+}
+
+/* Contact information items */
+
+.contact-item {
+    display: flex;
+    gap: 15px;
+
+    margin: 22px 0;
+}
+
+.contact-icon {
+    width: 42px;
+    height: 42px;
+
+    display: grid;
+    place-items: center;
+
+    flex-shrink: 0;
+
+    color: var(--teal);
+    background: var(--soft-green);
+
+    font-size: 18px;
+}
+
+.contact-item small {
+    color: var(--teal);
+
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.contact-item a,
+.contact-item p {
+    display: block;
+
+    color: var(--light-text);
+    font-size: 14px;
+}
+
+
+/* Contact form */
+
+.contact-form {
+    padding: 32px;
+
+    background: var(--white);
+    border: 1px solid #DCE6E1;
+}
+
+.form-group {
+    margin-bottom: 17px;
+}
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: var(--deep-teal);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+
+    padding: 12px 13px;
+
+    color: var(--dark-text);
+    background: var(--warm-white);
+
+    border: 1px solid #DCE6E1;
+    border-radius: 3px;
+
+    outline: none;
+}
+
+/* Highlight the field when the visitor clicks it */
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: var(--teal);
+
+    box-shadow: 0 0 0 3px rgba(40, 124, 120, 0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    border: none;
+}
+
+.form-feedback {
+    min-height: 24px;
+
+    margin-top: 12px;
+
+    color: var(--teal);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-note {
+    margin-top: 10px;
+
+    color: var(--light-text);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   11. FOOTER
+===================================== */
+
+.footer {
+    padding: 35px 0 20px;
+
+    color: #DCE8E2;
+    background: #103B3D;
+}
+
+.footer-content,
+.footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-logo {
+    color: var(--white);
+}
+
+.footer-content p,
+.footer-bottom p,
+.back-to-top {
+    font-size: 13px;
+}
+
+.back-to-top {
+    color: #D9C7A5;
+}
+
+.footer-bottom {
+    margin-top: 25px;
+    padding-top: 18px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+
+    color: #B9CCC3;
+}
+
+
+/* =====================================
+   12. RESPONSIVE DESIGN
+===================================== */
+
+/* Tablet screen */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 15px;
+    }
+
+    .hero-grid {
+        gap: 35px;
+    }
+
+    .about-grid,
+    .contact-grid {
+        gap: 35px;
+    }
+
+    .teaching-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* Mobile screen */
+
+@media (max-width: 700px) {
+
+    .section {
+        padding: 72px 0;
+    }
+
+    /* Show mobile menu button */
+
+    .menu-toggle {
+        display: block;
+    }
+
+    /* Hide navigation links initially */
+
+    .nav-links {
+        position: absolute;
+
+        top: 76px;
+        left: 0;
+        right: 0;
+
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 0;
+        padding: 10px 5%;
+
+        background: var(--warm-white);
+        border-bottom: 1px solid #DCE6E1;
+    }
+
+    /* JavaScript adds this class to show the menu */
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        padding: 12px 0;
+    }
+
+    /* Stack hero content */
+
+    .hero {
+        padding-top: 65px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        min-height: 390px;
+        margin-top: 10px;
+    }
+
+    .photo-placeholder {
+        height: 350px;
+    }
+
+    /* Stack two-column sections */
+
+    .about-grid,
+    .contact-grid,
+    .achievement-list {
+        grid-template-columns: 1fr;
+    }
+
+    .teaching-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-content,
+    .footer-bottom {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+
+/* Very small mobile screen */
+
+@media (max-width: 420px) {
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .publication {
+        grid-template-columns: 42px 1fr;
+        gap: 12px;
+    }
+
+    .contact-form {
+        padding: 22px;
+    }
+
+}
